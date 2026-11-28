@@ -48,5 +48,5 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Ejecutar todas las pruebas
+      - name: Ejecutar todas las pruebas de Jest
         run: npm test -- --runInBand

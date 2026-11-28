@@ -32,4 +32,4 @@ jobs:
         run: npm run lint
 
       - name: Ejecutar pruebas Jest ProductService
-        run: npx jest tests/services/productService.test.js --runInBand
+        run: npx jest tests/services/productService.test.js tests/services/productService.model.test.js tests/services/productService.model.reviewed.test.js --runInBand

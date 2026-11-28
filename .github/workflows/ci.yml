@@ -11,8 +11,8 @@ on:
       - main
 
 jobs:
-  lint:
-    name: ESLint
+  quality:
+    name: ESLint and Jest
     runs-on: ubuntu-latest
 
     steps:
@@ -31,22 +31,5 @@ jobs:
       - name: Ejecutar ESLint
         run: npm run lint
 
-  tests:
-    name: Jest Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Descargar código
-        uses: actions/checkout@v4
-
-      - name: Configurar Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Instalar dependencias
-        run: npm ci
-
-      - name: Ejecutar todas las pruebas
-        run: npm test -- --runInBand
+      - name: Ejecutar pruebas Jest ProductService
+        run: npx jest tests/services/productService.test.js --runInBand

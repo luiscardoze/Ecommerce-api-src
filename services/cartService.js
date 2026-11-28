@@ -9,16 +9,10 @@ class CartService {
 
   static async addItemToCart(cartId, productId, quantity) {
     const product = await Product.findByPk(productId);
-
     if (!product) {
       throw new Error('Product not found');
     }
-
-    // Validar que la cantidad sea un entero positivo
-    if (!Number.isInteger(quantity) || quantity <= 0) {
-      throw new Error('Quantity must be a positive integer');
-    }
-
+    
     if (product.inventory < quantity) {
       throw new Error('Not enough inventory available');
     }
